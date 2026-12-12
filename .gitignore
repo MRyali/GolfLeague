@@ -1,0 +1,49 @@
+## Visual Studio & user-specific files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+publish/
+
+## NuGet & test artifacts
+*.nuget.props
+*.nuget.targets
+*.nupkg
+*.snupkg
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+## Blazor / frontend tooling (uncomment what you use)
+node_modules/
+# wwwroot/css/app.min.css
+# wwwroot/dist/
+
+## Local databases & secrets
+*.mdf
+*.ldf
+*.db
+*.db-shm
+*.db-wal
+appsettings.*.local.json
+
+## OS files
+.DS_Store
+Thumbs.db
