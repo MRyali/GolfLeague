@@ -1,6 +1,5 @@
 @namespace GolfLeagueApp.Components.Layout
 @inherits LayoutComponentBase
-@inject LeagueAuthService Auth
 @inject NavigationManager Nav
 
 <header class="site-header">
@@ -12,13 +11,10 @@
                 <span class="brand-sub">PRECISION THROUGH PERSISTENCE</span>
             </span>
         </a>
-        @if (Auth.IsAuthenticated)
-        {
-            <div class="header-actions">
-                <a class="header-link" href="/">League Home</a>
-                <button class="logout-button" @onclick="Logout">Log out</button>
-            </div>
-        }
+        <div class="header-actions">
+            <a class="header-link" href="/">League Home</a>
+            <button class="logout-button" @onclick="Logout">Log out</button>
+        </div>
     </div>
 </header>
 
@@ -31,7 +27,6 @@
 @code {
     private async Task Logout()
     {
-        await Auth.LogoutAsync();
         Nav.NavigateTo("/login", forceLoad: false);
     }
 }

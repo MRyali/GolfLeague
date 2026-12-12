@@ -1,6 +1,4 @@
 @page "/season/{SeasonId:int}"
-@inject LeagueAuthService Auth
-@inject LeagueDataService Data
 @inject NavigationManager Nav
 
 <PageTitle>@(season?.Name ?? "Season") | Three-Putt Collective</PageTitle>
@@ -127,16 +125,48 @@ else if (ready)
     private Season? season;
     private bool ready;
 
+    private readonly List<Season> seasonTemp =
+    [
+        new Season
+        {
+            Id = 2026,
+            Name = "Season One",
+            Dates = "2026 Season",
+            Description = "The inaugural season of the Three-Putt Collective.",
+            Teams =
+            [
+                new Team { Name = "The Fairway Club", Captain = "Captain TBD", Players = ["Player One", "Player Two", "Player Three"] },
+                new Team { Name = "The Pin Seekers", Captain = "Captain TBD", Players = ["Player Four", "Player Five", "Player Six"] },
+                new Team { Name = "The Turn Dogs", Captain = "Captain TBD", Players = ["Player Seven", "Player Eight", "Player Nine"] }
+            ],
+            Matches =
+            [
+                new Match { Date = "TBD", Course = "Course TBD", HomeTeam = "The Fairway Club", AwayTeam = "The Pin Seekers" },
+                new Match { Date = "TBD", Course = "Course TBD", HomeTeam = "The Turn Dogs", AwayTeam = "The Fairway Club" }
+            ],
+            Standings =
+            [
+                new Standing { Position = 1, Team = "The Fairway Club", Played = 0, Points = 0 },
+                new Standing { Position = 2, Team = "The Pin Seekers", Played = 0, Points = 0 },
+                new Standing { Position = 3, Team = "The Turn Dogs", Played = 0, Points = 0 }
+            ],
+            Announcements =
+            [
+                new Announcement { Date = "Season One", Title = "Welcome to the Collective", Body = "The inaugural season is taking shape. Check back here for draft details, schedules, and league updates." }
+            ],
+            Rules =
+            [
+                "Play with integrity, respect, and good pace.",
+                "Post scores and match results promptly after each round.",
+                "Resolve rules questions using the applicable Rules of Golf and the league's published local rules.",
+                "The commissioner will publish any season-specific format and scoring details before play begins."
+            ]
+        }
+    ];
+
     protected override async Task OnParametersSetAsync()
     {
-        await Auth.InitializeAsync();
-        if (!Auth.IsAuthenticated)
-        {
-            Nav.NavigateTo("/login", replace: true);
-            return;
-        }
-
-        season = Data.GetSeason(SeasonId);
+        season = seasonTemp.Last();
         ready = true;
     }
 }

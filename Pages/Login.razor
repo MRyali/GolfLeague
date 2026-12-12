@@ -1,7 +1,6 @@
 @page "/login"
 @page "/"
 @layout MainLayout
-@inject LeagueAuthService Auth
 @inject NavigationManager Nav
 
 <PageTitle>League Access | Three-Putt Collective</PageTitle>
@@ -12,6 +11,7 @@
             <span class="brand-mark">3</span>
             <span class="brand-name">THREE-PUTT COLLECTIVE</span>
             <span class="brand-sub">PRECISION THROUGH PERSISTENCE</span>
+            <span class="brand-sub">Commissioner: Mayur Ryali</span>
         </div>
         <p class="eyebrow" style="text-align:center">Members & Guests</p>
         <h1>Enter the Collective.</h1>
@@ -41,13 +41,6 @@
     private string? error;
     private bool showPassword;
 
-    protected override async Task OnInitializedAsync()
-    {
-        await Auth.InitializeAsync();
-        if (Auth.IsAuthenticated)
-            Nav.NavigateTo("/home", replace: true);
-    }
-
     private async Task Submit()
     {
         if (password != "slice")
@@ -56,18 +49,7 @@
             return;
         }
 
-        // if (!Auth.IsPasswordValid(password))
-        // {
-        //     error = "That password doesn't match. Please try again.";
-        //     return;
-        // }if (!Auth.IsPasswordValid(password))
-        // {
-        //     error = "That password doesn't match. Please try again.";
-        //     return;
-        // }
-
         error = null;
-        await Auth.LoginAsync();
         Nav.NavigateTo("/home", replace: true);
     }
 }
