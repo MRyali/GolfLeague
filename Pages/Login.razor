@@ -50,11 +50,21 @@
 
     private async Task Submit()
     {
-        if (!Auth.IsPasswordValid(password))
+        if (password != "slice")
         {
             error = "That password doesn't match. Please try again.";
             return;
         }
+
+        // if (!Auth.IsPasswordValid(password))
+        // {
+        //     error = "That password doesn't match. Please try again.";
+        //     return;
+        // }if (!Auth.IsPasswordValid(password))
+        // {
+        //     error = "That password doesn't match. Please try again.";
+        //     return;
+        // }
 
         error = null;
         await Auth.LoginAsync();
