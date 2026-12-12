@@ -1,0 +1,59 @@
+@page "/home"
+@inject LeagueAuthService Auth
+@inject LeagueDataService Data
+@inject NavigationManager Nav
+
+<PageTitle>Home | Three-Putt Collective</PageTitle>
+
+@if (ready)
+{
+    <div class="page-shell">
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Three-Putt Collective · Est. 2026</p>
+                <h1>A Tradition of Competition.<br />A Collective Pursuit.</h1>
+                <div class="gold-rule"></div>
+                <p class="hero-copy">One league. Every season. A shared pursuit of excellence. Built on competition, camaraderie, and the belief that every stroke matters.</p>
+                <p class="eyebrow" style="margin-top:2rem">Precision Through Persistence</p>
+            </div>
+        </section>
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">The record of play</p>
+                <h2>League Seasons</h2>
+            </div>
+            <span class="season-meta">@seasons.Count season(s)</span>
+        </div>
+
+        <div class="season-grid">
+            @foreach (var season in seasons)
+            {
+                <a class="season-card" href="@($"/season/{season.Id}")">
+                    <span class="season-number">Season · @season.Id</span>
+                    <h3>@season.Name</h3>
+                    <p>@season.Description</p>
+                    <span class="text-link">Explore season →</span>
+                </a>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private bool ready;
+    private IReadOnlyList<Season> seasons = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Auth.InitializeAsync();
+        if (!Auth.IsAuthenticated)
+        {
+            Nav.NavigateTo("/login", replace: true);
+            return;
+        }
+
+        seasons = Data.GetSeasons();
+        ready = true;
+    }
+}

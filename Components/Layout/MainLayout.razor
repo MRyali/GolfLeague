@@ -1,23 +1,37 @@
-﻿@inherits LayoutComponentBase
+@namespace GolfLeagueApp.Components.Layout
+@inherits LayoutComponentBase
+@inject LeagueAuthService Auth
+@inject NavigationManager Nav
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/">
+            <span class="brand-mark">3</span>
+            <span>
+                <span class="brand-name">THREE-PUTT COLLECTIVE</span><br />
+                <span class="brand-sub">PRECISION THROUGH PERSISTENCE</span>
+            </span>
+        </a>
+        @if (Auth.IsAuthenticated)
+        {
+            <div class="header-actions">
+                <a class="header-link" href="/">League Home</a>
+                <button class="logout-button" @onclick="Logout">Log out</button>
+            </div>
+        }
     </div>
+</header>
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
+<main>
+    @Body
+</main>
 
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
-</div>
+<footer class="site-footer">THREE-PUTT COLLECTIVE · EST. 2026</footer>
 
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
-</div>
+@code {
+    private async Task Logout()
+    {
+        await Auth.LogoutAsync();
+        Nav.NavigateTo("/login", forceLoad: false);
+    }
+}

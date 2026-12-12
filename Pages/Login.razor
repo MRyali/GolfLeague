@@ -1,0 +1,63 @@
+@page "/login"
+@page "/"
+@layout MainLayout
+@inject LeagueAuthService Auth
+@inject NavigationManager Nav
+
+<PageTitle>League Access | Three-Putt Collective</PageTitle>
+
+<div class="login-screen">
+    <section class="login-card">
+        <div class="login-brand">
+            <span class="brand-mark">3</span>
+            <span class="brand-name">THREE-PUTT COLLECTIVE</span>
+            <span class="brand-sub">PRECISION THROUGH PERSISTENCE</span>
+        </div>
+        <p class="eyebrow" style="text-align:center">Members & Guests</p>
+        <h1>Enter the Collective.</h1>
+        <p class="intro">A season of competition begins here. Enter the league password to continue.</p>
+
+        <form @onsubmit="Submit" @onsubmit:preventDefault>
+            <label class="field-label" for="league-password">League password</label>
+            <div class="password-wrap">
+                <input id="league-password" type="@(showPassword ? "text" : "password")"
+                       @bind="password" placeholder="Enter access password" autocomplete="current-password" />
+                <button class="show-password" type="button" @onclick="() => showPassword = !showPassword">
+                    @(showPassword ? "HIDE" : "SHOW")
+                </button>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(error))
+            {
+                <p class="error-message" role="alert">@error</p>
+            }
+            <button class="primary-button" type="submit">ENTER THE LEAGUE</button>
+        </form>
+        <p class="login-foot">EST. 2026 &nbsp; · &nbsp; PLAY WITH PURPOSE</p>
+    </section>
+</div>
+
+@code {
+    private string password = "";
+    private string? error;
+    private bool showPassword;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Auth.InitializeAsync();
+        if (Auth.IsAuthenticated)
+            Nav.NavigateTo("/home", replace: true);
+    }
+
+    private async Task Submit()
+    {
+        if (!Auth.IsPasswordValid(password))
+        {
+            error = "That password doesn't match. Please try again.";
+            return;
+        }
+
+        error = null;
+        await Auth.LoginAsync();
+        Nav.NavigateTo("/home", replace: true);
+    }
+}
