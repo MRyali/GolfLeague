@@ -4,15 +4,14 @@
 
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="/">
+        <div class="brand">
             <img style="width: 75px; height: 75px;" src="images/three-putt-collective.png" />
             <span>
                 <span class="brand-name">THREE-PUTT COLLECTIVE</span><br />
                 <span class="brand-sub">PRECISION THROUGH PERSISTENCE</span>
             </span>
-        </a>
+        </div>
         <div class="header-actions">
-            <a class="header-link" href="/">League Home</a>
             <button class="logout-button" @onclick="Logout">Log out</button>
         </div>
     </div>
@@ -21,8 +20,6 @@
 <main>
     @Body
 </main>
-
-<footer class="site-footer">THREE-PUTT COLLECTIVE · EST. 2026</footer>
 
 @code {
     private async Task Logout()
