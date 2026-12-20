@@ -5,105 +5,63 @@
 
 @if (ready)
 {
-    <div class="home-layout">
+    <div class="app-layout">
 
-        <!-- LEFT SIDEBAR -->
-        <NavBar></NavBar>
+        <NavBar />
 
-        <!-- MAIN CONTENT -->
-        <div class="home-main">
-            <div class="page-shell">
+        <div class="app-main">
+            <div class="app-content">
+                <div class="page-shell">
 
-                <section class="hero">
-                    <div class="hero-content">
-                        <p class="eyebrow">Three-Putt Collective · Est. 2026</p>
-                        <h1>A Tradition of Competition.<br />A Collective Pursuit.</h1>
-                        <div class="gold-rule"></div>
-                        <p class="hero-copy">
-                            One league. Every season. A shared pursuit of excellence.
-                            Built on competition, camaraderie, and the belief that every stroke matters.
-                        </p>
-                        <p class="eyebrow" style="margin-top:2rem">
-                            Precision Through Persistence
-                        </p>
+                    <section class="hero">
+                        <div class="hero-content">
+                            <p class="eyebrow">Three-Putt Collective · Est. 2026</p>
+                            <h1>A Tradition of Competition.<br />A Collective Pursuit.</h1>
+                            <div class="gold-rule"></div>
+                            <p class="hero-copy">
+                                One league. Every season. A shared pursuit of excellence.
+                                Built on competition, camaraderie, and the belief that every stroke matters.
+                            </p>
+                            <p class="eyebrow" style="margin-top:2rem">
+                                Precision Through Persistence
+                            </p>
+                        </div>
+                    </section>
+
+                    <div class="section-heading" id="league-seasons">
+                        <div>
+                            <p class="eyebrow">The record of play</p>
+                            <h2>League Seasons</h2>
+                        </div>
+                        <span class="season-meta">@seasons.Count season(s)</span>
                     </div>
-                </section>
 
-                <div class="section-heading" id="league-seasons">
-                    <div>
-                        <p class="eyebrow">The record of play</p>
-                        <h2>League Seasons</h2>
+                    <div class="season-grid">
+                        @foreach (int season in seasons)
+                        {
+                            <a class="season-card"
+                               href="@($"{Nav.BaseUri}season/2026")">
+                                <h3>Season 1 (Feb - May)</h3>
+                                <p>The inaugural season of the Three-Putt Collective.</p>
+                                <span class="text-link">Explore season →</span>
+                            </a>
+                        }
                     </div>
-                    <span class="season-meta">@seasons.Count season(s)</span>
-                </div>
 
-                <div class="season-grid">
-                    @foreach (var season in seasons)
-                    {
-                        <a class="season-card"
-                           href="@($"{Nav.BaseUri}season/{season.Id}")">
-                            <span class="season-number">Season · @season.Id</span>
-                            <h3>@season.Name</h3>
-                            <p>@season.Description</p>
-                            <span class="text-link">Explore season →</span>
-                        </a>
-                    }
                 </div>
-
             </div>
         </div>
+
     </div>
 }
 
-
 @code {
     private bool ready;
-    private IReadOnlyList<Season> seasons = [];
 
-
-    private readonly List<Season> seasonTemp =
-    [
-        new Season
-        {
-            Id = 2026,
-            Name = "Season One",
-            Dates = "2026 Season",
-            Description = "The inaugural season of the Three-Putt Collective.",
-            Teams =
-            [
-                new Team { Name = "The Fairway Club", Captain = "Captain TBD", Players = ["Player One", "Player Two", "Player Three"] },
-                new Team { Name = "The Pin Seekers", Captain = "Captain TBD", Players = ["Player Four", "Player Five", "Player Six"] },
-                new Team { Name = "The Turn Dogs", Captain = "Captain TBD", Players = ["Player Seven", "Player Eight", "Player Nine"] }
-            ],
-            Matches =
-            [
-                new Match { Date = "TBD", Course = "Course TBD", HomeTeam = "The Fairway Club", AwayTeam = "The Pin Seekers" },
-                new Match { Date = "TBD", Course = "Course TBD", HomeTeam = "The Turn Dogs", AwayTeam = "The Fairway Club" }
-            ],
-            Standings =
-            [
-                new Standing { Position = 1, Team = "The Fairway Club", Played = 0, Points = 0 },
-                new Standing { Position = 2, Team = "The Pin Seekers", Played = 0, Points = 0 },
-                new Standing { Position = 3, Team = "The Turn Dogs", Played = 0, Points = 0 }
-            ],
-            Announcements =
-            [
-                new Announcement { Date = "Season One", Title = "Welcome to the Collective", Body = "The inaugural season is taking shape. Check back here for draft details, schedules, and league updates." }
-            ],
-            Rules =
-            [
-                "Play with integrity, respect, and good pace.",
-                "Post scores and match results promptly after each round.",
-                "Resolve rules questions using the applicable Rules of Golf and the league's published local rules.",
-                "The commissioner will publish any season-specific format and scoring details before play begins."
-            ]
-        }
-    ];
-
+    List<int> seasons = new List<int> { 1 };
 
     protected override async Task OnInitializedAsync()
     {
-        seasons = seasonTemp;
         ready = true;
     }
 }

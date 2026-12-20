@@ -12,6 +12,7 @@
     --ink: #202a26;
     --muted: #737b73;
     --line: #dedbcf;
+    --header-height: 92px;
     font-family: "DM Sans", sans-serif;
     color: var(--ink);
     background: var(--paper);
@@ -21,10 +22,16 @@
     box-sizing: border-box;
 }
 
+html,
 body {
     margin: 0;
+    min-height: 100%;
+}
+
+body {
     min-width: 320px;
     background: var(--paper);
+    overflow-x: hidden;
 }
 
 a {
@@ -73,6 +80,7 @@ p {
 /* HEADER */
 
 .site-header {
+    min-height: var(--header-height);
     background: var(--green-deep);
     color: var(--cream);
     border-bottom: 1px solid rgba(197, 163, 91, .45);
@@ -81,8 +89,9 @@ p {
 .header-inner {
     width: 100%;
     max-width: none;
+    min-height: var(--header-height);
     margin: 0;
-    padding: 1rem 2.5rem;
+    padding: .5rem 2.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -94,6 +103,12 @@ p {
     align-items: center;
     gap: .8rem;
 }
+
+    .brand img {
+        width: 75px;
+        height: 75px;
+        object-fit: contain;
+    }
 
 .brand-name {
     font-size: .78rem;
@@ -249,6 +264,7 @@ p {
 
 .login-screen {
     min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
     place-items: center;
     padding: 1.5rem;
@@ -366,14 +382,16 @@ p {
 .season-banner {
     background: var(--green);
     color: var(--cream);
-    padding: 0.5rem;
+    padding: .5rem;
     border-bottom: 2px solid var(--gold);
-    max-height:175px;
+    min-height: 160px;
+    max-height: 160px;
 }
 
 .season-banner-inner {
     max-width: 1180px;
-    max-height: 175px;
+    min-height: 160px;
+    max-height: 160px;
     margin: auto;
 }
 
@@ -523,26 +541,26 @@ p {
 
 .app-layout {
     display: flex;
-    min-height: calc(100vh - 75px);
+    flex-direction: row;
+    align-items: stretch;
     width: 100%;
+    min-height: calc(100vh - var(--header-height));
 }
 
 /* LEFT SIDEBAR */
 
 .app-sidebar {
-    position: fixed;
-    top: 108px;
-    left: 0;
-    bottom: 0;
-    width: 250px;
-    z-index: 100;
+    position: static;
+    width: 260px;
+    min-height: calc(100vh - var(--header-height));
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     padding: 1.75rem 1.25rem;
     background: var(--green-deep);
     color: var(--cream);
     border-right: 1px solid rgba(197, 163, 91, .45);
-    overflow-y: auto;
+    overflow: visible;
 }
 
 .sidebar-brand {
@@ -650,18 +668,11 @@ p {
 /* MAIN CONTENT AREA */
 
 .app-main {
-    width: calc(100% - 250px);
+    flex: 1;
     min-width: 0;
-    margin-left: 250px;
     display: flex;
     flex-direction: column;
 }
-
-    .app-main .header-inner {
-        max-width: none;
-        width: 100%;
-        padding: 1rem 2rem;
-    }
 
 .app-content {
     flex: 1;
@@ -676,54 +687,48 @@ p {
 
 /* RESPONSIVE LAYOUT */
 
-@media (max-width: 750px) {
+@media (max-width: 768px) {
+    .header-inner {
+        padding: .5rem 1.25rem;
+    }
+
+    .brand img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .app-layout {
+        flex-direction: column;
+    }
+
     .app-sidebar {
-        width: 190px;
-        padding: 1.25rem .85rem;
+        width: 100%;
+        min-height: auto;
+        padding: 1rem 1.25rem;
+    }
+
+    .sidebar-brand {
+        padding-bottom: 1rem;
+    }
+
+    .sidebar-heading {
+        padding: 1rem .5rem .5rem;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-footer {
+        margin-top: 1rem;
     }
 
     .app-main {
-        width: calc(100% - 190px);
-        margin-left: 190px;
+        width: 100%;
     }
 
     .app-content .page-shell {
-        padding: 2rem 1rem;
-    }
-
-    .sidebar-brand-name {
-        font-size: .62rem;
-    }
-
-    .header-inner {
-        padding: 1rem;
+        padding: 2rem 1.25rem 3rem;
     }
 }
-
-
-@media (max-width: 750px) {
-    .app-sidebar {
-        top: 76px;
-        width: 190px;
-        padding: 1.25rem .85rem;
-    }
-
-    .app-main {
-        width: calc(100% - 190px);
-        margin-left: 190px;
-    }
-}
-
-@media (max-width: 520px) {
-    .app-sidebar {
-        top: 76px;
-        width: 65px;
-        padding: 1rem .4rem;
-    }
-
-    .app-main {
-        width: calc(100% - 65px);
-        margin-left: 65px;
-    }
-}
-

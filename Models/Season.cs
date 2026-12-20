@@ -10,6 +10,5 @@
         public List<Match> Matches { get; set; } = [];
         public List<Standing> Standings { get; set; } = [];
         public List<Announcement> Announcements { get; set; } = [];
-        public List<string> Rules { get; set; } = [];
     }
 }
